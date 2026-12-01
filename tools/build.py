@@ -416,6 +416,23 @@ def txt(s: str) -> str:
     return s
 
 
+_STAFF_EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", re.I)
+
+
+def strip_staff_emails(text: str) -> str:
+    """Bios copied from the old site must not keep a personal or staff address."""
+    if not text or "@" not in text:
+        return text
+    text = _STAFF_EMAIL.sub("", text)
+    text = re.sub(r"(?i)\s*email\s*:\s*", " ", text)
+    text = re.sub(r"\s+at\s*(?=[.!?]|$)", "", text)
+    text = re.sub(r"\s*:\s*(?:[,.\s]*)+$", "", text)
+    text = re.sub(r",\s*\.", ".", text)
+    text = re.sub(r"\s{2,}", " ", text)
+    text = re.sub(r"\s+([.,;!?])", r"\1", text)
+    return text.strip(" \t,;:")
+
+
 def extract_team(path: Path) -> list[dict]:
     t = path.read_text(encoding="utf-8", errors="replace")
     t = re.sub(r"<script[\s\S]*?</script>", "", t, flags=re.I)
@@ -431,7 +448,7 @@ def extract_team(path: Path) -> list[dict]:
         img_m = re.search(r'<img[^>]+src="([^"]+)"', before)
         alt_m = re.search(r'alt="([^"]*)"', before)
         desc = re.search(r'pp-description-wrap">([\s\S]*?)</div>', after)
-        short = [txt(p) for p in re.findall(r"<p[^>]*>([\s\S]*?)</p>", desc.group(1) if desc else "")]
+        short = [strip_staff_emails(txt(p)) for p in re.findall(r"<p[^>]*>([\s\S]*?)</p>", desc.group(1) if desc else "")]
         short = [p for p in short if p and "Read More" not in p]
         acc = re.search(
             r'uabb-adv-accordion-content[\s\S]*?>([\s\S]*?)</div>\s*</div>',
@@ -439,7 +456,7 @@ def extract_team(path: Path) -> list[dict]:
         )
         bio = []
         if acc:
-            bio = [txt(p) for p in re.findall(r"<p[^>]*>([\s\S]*?)</p>", acc.group(1))]
+            bio = [strip_staff_emails(txt(p)) for p in re.findall(r"<p[^>]*>([\s\S]*?)</p>", acc.group(1))]
             bio = [p for p in bio if p]
         people.append({
             "name": name,
@@ -470,7 +487,7 @@ def extract_owners(path: Path) -> list[dict]:
     note = ""
     rm = re.search(r'<div class="fl-rich-text">\s*<p>([\s\S]*?)</p>', t)
     if rm:
-        note = txt(rm.group(1))
+        note = strip_staff_emails(txt(rm.group(1)))
     return people, note
 
 
@@ -526,6 +543,7 @@ def bio_block(p: dict, prefix: str) -> str:
             continue
         seen.add(key)
         ordered.append(s)
+    ordered = [s for s in (strip_staff_emails(p) for p in ordered) if s]
     body = p_tags(ordered)
     return f'''<div class="bio"><img src="{e(src)}" alt="{e(p.get("alt") or p["name"])}" width="400" height="400">
 <div><div class="role">{role}</div><h2>{e(p["name"])}</h2>{body}</div></div>'''
@@ -1014,9 +1032,7 @@ def main() -> None:
 <p class="lead">Dr. Chris Price and R. Matthew George, D.C., as they appear on anthonychiro.com/chris-price/.</p>
 </div></section>
 <section class="band"><div class="wrap">{owner_html}{note}
-<p>Should you ever have any questions or concerns please feel free to reach out directly:
-<a href="mailto:drprice@anthonychiro.com">drprice@anthonychiro.com</a>,
-<a href="mailto:drgeorge@anthonychiro.com">drgeorge@anthonychiro.com</a>.</p>
+<p>Should you ever have any questions or concerns please feel free to reach out directly.</p>
 </div></section>
 {cta_band("../")}''',
     )
