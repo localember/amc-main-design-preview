@@ -476,3 +476,7 @@ body.scta-on{--le-rv-lift:80px}
 @media (max-width:760px){
   .answer.answer-with-img{grid-template-columns:1fr;padding:16px 16px 14px}
 }
+
+/* Staff & Provider Portal buttons */
+.portal-actions{display:grid;gap:14px;max-width:420px;margin:8px auto 12px}
+.portal-actions .btn{width:100%;min-height:52px}

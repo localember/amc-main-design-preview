@@ -283,6 +283,7 @@ def footer(prefix: str) -> str:
       <a href="{prefix}healthcare-disclaimer/">Healthcare Disclaimer</a>
       <a href="{prefix}good-faith-estimate/">Good Faith Estimate</a>
       <a href="{prefix}texas-consumer-notice/">Texas Consumer Notice</a>
+      <a href="{prefix}new-staff-portal/">Staff Portal</a>
       <small>&copy; 2026 Anthony Medical &amp; Chiropractic Center. Design preview by Local Ember, not live.</small>
     </div>
   </div>
