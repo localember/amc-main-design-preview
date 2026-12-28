@@ -82,7 +82,7 @@
     phoneAsk: "What is your phone number?",
     phonePlaceholder: "(000) 000-0000",
     emailAsk: "And how about an email address?",
-    emailPlaceholder: "me@example.com",
+    emailPlaceholder: "Your email address",
     review: [
       "Perfect, you\u2019re all set!",
       "You'll need to have your insurance card handy if you would like us to verify your benefits.",
@@ -533,7 +533,7 @@
     if (!v) return "Please enter your phone number.";
     let d = digits(v);
     if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
-    if (d.length !== 10) return "Please enter a 10-digit phone number, for example (254) 555-0123.";
+    if (d.length !== 10) return "Please enter a 10-digit phone number";
     return "";
   }
   function formatPhone(v) {
@@ -543,7 +543,7 @@
   }
   function validateEmail(v) {
     if (!v) return "Please enter your email address.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Please enter a valid email address, for example me@example.com.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return "Please enter a valid email address";
     return "";
   }
 
