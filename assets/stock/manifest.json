@@ -108,18 +108,17 @@
       "original_size": "2400x1600"
     },
     {
-      "file": "kinesiology-taping.webp",
-      "path": "assets/stock/kinesiology-taping.webp",
-      "width": 1600,
-      "height": 1067,
+      "file": "kinesiology-taping-licensed.webp",
+      "path": "assets/stock/kinesiology-taping-licensed.webp",
+      "width": 2400,
+      "height": 1600,
       "alt": "Clinician applying strips of kinesiology tape across a patient's shoulder.",
       "used_on": [
         "kinesio-taping"
       ],
-      "source": "Pexels photo 6076123 by Antoni Shkraba, https://www.pexels.com/photo/6076123/",
-      "license": "Pexels License (free for commercial use)",
-      "original_size": "4000x6000, cropped to 3:2",
-      "note": "Fleet catalog had no kinesiology-taping image. Cropped to 3:2 to match the catalog aspect."
+      "source": "Local Ember fleet catalog, Catalog/Services/Kinesiology Taping.webp (Photo Library Register row 94)",
+      "license": "Licensed set confirmed by John Owens for Local Ember client use (Dec 29, 2026)",
+      "original_size": "2400x1600"
     },
     {
       "file": "headaches.webp",

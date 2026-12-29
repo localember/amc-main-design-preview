@@ -80,7 +80,7 @@ STOCK = {
     "chiropractic-necessary": ("chiropractic.webp", "Chiropractor's hands applying a specific adjustment to a patient's mid-back on a treatment table."),
     "chiropractic-care-kids": ("pediatric.webp", "Clinician using a gentle two-handed hold on an infant lying on a treatment table during pediatric chiropractic care."),
     "pregnancy": ("pregnancy-chiropractic.webp", "Pregnant woman sitting on a sofa with her hands resting on her belly."),
-    "kinesio-taping": ("kinesiology-taping.webp", "Clinician applying strips of kinesiology tape across a patient's shoulder."),
+    "kinesio-taping": ("kinesiology-taping-licensed.webp", "Clinician applying strips of kinesiology tape across a patient's shoulder."),
     "management-of-pain": ("neck-pain.webp", "Man at a desk holding the back of his neck while looking at a computer."),
     "sports-injury": ("sports-injury.webp", "Tennis player holding her elbow in discomfort on a clay court."),
     "pain-management": ("types-of-care.webp", "Chiropractor talking with a patient seated on a treatment table during a consultation."),
