@@ -32,47 +32,47 @@ LEAVE = {
 LOCATIONS = [
     {"name": "Copperas Cove", "short": "CC", "line1": "1856 Patriot Circle", "city": "Copperas Cove, TX 76522",
      "phone": "2542067131", "display": "(254) 206-7131",
-     "preview": "https://localember.github.io/amc-copperascove-design-preview/",
+     "preview": "https://www.copperascove.anthonychiro.com/",
      "lat": 31.1138549, "lng": -97.874032},
-    {"name": "Georgetown", "short": "GT", "line1": "101 Cooperative Way #235", "city": "Georgetown, TX 78626",
+    {"name": "Georgetown", "short": "GT", "line1": "101 Cooperative Way Suite 235", "city": "Georgetown, TX 78626",
      "phone": "5126300060", "display": "(512) 630-0060",
-     "preview": "https://localember.github.io/amc-georgetown-design-preview/",
+     "preview": "https://www.georgetown.anthonychiro.com/",
      "lat": 30.6120309, "lng": -97.6828412},
     {"name": "Hewitt", "short": "HE", "line1": "518 North Hewitt Drive", "city": "Hewitt, TX 76643",
      "phone": "2542350793", "display": "(254) 235-0793",
-     "preview": "https://localember.github.io/amc-hewitt-design-preview/",
+     "preview": "https://www.hewitt.anthonychiro.com/",
      "lat": 31.4716473, "lng": -97.2009552},
     {"name": "Jarrell", "short": "JA", "line1": "539 Town Center Blvd", "city": "Jarrell, TX 76537",
      "phone": "5128838048", "display": "(512) 883-8048",
-     "preview": "https://localember.github.io/amc-jarrell-design-preview/",
+     "preview": "https://www.jarrell.anthonychiro.com/",
      "lat": 30.816035, "lng": -97.6138554},
     {"name": "Killeen", "short": "KI", "line1": "900 W Central Texas Expy", "city": "Killeen, TX 76541",
      "phone": "2546344010", "display": "(254) 634-4010",
-     "preview": "https://localember.github.io/amc-killeen-design-preview/",
+     "preview": "https://www.killeen.anthonychiro.com/",
      "lat": 31.107639, "lng": -97.746782},
     {"name": "North Waco", "short": "NW", "line1": "1139 N Loop 340", "city": "Waco, TX 76705",
      "phone": "2547998343", "display": "(254) 799-8343",
-     "preview": "https://localember.github.io/amc-northwaco-design-preview/",
+     "preview": "https://www.northwaco.anthonychiro.com/",
      "lat": 31.6034191, "lng": -97.101674},
-    {"name": "Round Rock", "short": "RR", "line1": "2201 Double Creek Dr, Suite 4001", "city": "Round Rock, TX 78664",
+    {"name": "Round Rock", "short": "RR", "line1": "2201 Double Creek Dr Ste 4001", "city": "Round Rock, TX 78664",
      "phone": "5129957699", "display": "(512) 995-7699",
-     "preview": "https://localember.github.io/amc-roundrock-design-preview/",
+     "preview": "https://www.roundrock.anthonychiro.com/",
      "lat": 30.4928045, "lng": -97.6449899},
     {"name": "Taylor", "short": "TA", "line1": "816 N Main St", "city": "Taylor, TX 76574",
      "phone": "5123525285", "display": "(512) 352-5285",
-     "preview": "https://localember.github.io/amc-taylor-design-preview/",
+     "preview": "https://www.taylor.anthonychiro.com/",
      "lat": 30.57463, "lng": -97.4100026},
     {"name": "Temple", "short": "TE", "line1": "61 N Kegley Rd", "city": "Temple, TX 76502",
      "phone": "2548992225", "display": "(254) 899-2225",
-     "preview": "https://localember.github.io/amc-temple-design-preview/",
+     "preview": "https://www.temple.anthonychiro.com/",
      "lat": 31.1139681, "lng": -97.3995615},
     {"name": "Waco", "short": "WA", "line1": "5000 W Waco Dr", "city": "Waco, TX 76710",
      "phone": "2545371064", "display": "(254) 537-1064",
-     "preview": "https://localember.github.io/amc-waco-design-preview/",
+     "preview": "https://www.waco.anthonychiro.com/",
      "lat": 31.5196923, "lng": -97.1795971},
     {"name": "West Georgetown", "short": "WG", "line1": "4887 Williams Dr #103", "city": "Georgetown, TX 78633",
      "phone": "5123167930", "display": "(512) 316-7930",
-     "preview": "https://localember.github.io/amc-westgeorgetown-design-preview/",
+     "preview": "https://www.westgeorgetown.anthonychiro.com/",
      "lat": 30.6964798, "lng": -97.7336548},
 ]
 
@@ -343,7 +343,7 @@ def loc_cards() -> str:
             f'<div class="loc"><h3>{e(loc["name"])}</h3>'
             f'<p>{e(loc["line1"])}<br>{e(loc["city"])}</p>'
             f'<a class="ph" href="tel:{loc["phone"]}">{e(loc["display"])}</a>'
-            f'<div class="links"><a href="{e(loc["preview"])}" rel="noopener" target="_blank">Location preview</a>'
+            f'<div class="links"><a href="{e(loc["preview"])}" rel="noopener" target="_blank">Visit location</a>'
             f'<a href="{e(maps_url(loc))}" rel="noopener" target="_blank">Directions</a></div></div>'
         )
     return "\n".join(bits)
@@ -1047,7 +1047,7 @@ def main() -> None:
             <p>{e(loc["line1"])}<br>{e(loc["city"])}</p>
             <a class="ph" href="tel:{loc["phone"]}">{e(loc["display"])}</a>
             <div class="links">
-              <a href="{e(loc["preview"])}" rel="noopener" target="_blank">Open location preview</a>
+              <a href="{e(loc["preview"])}" rel="noopener" target="_blank">Visit location</a>
               <a href="{e(maps_url(loc))}" rel="noopener" target="_blank">Get directions</a>
             </div>
             </article>'''
@@ -1062,8 +1062,8 @@ def main() -> None:
 <p class="lead">Each location has its own phone, address, team and new-patient specials. These cards open the website for that office.</p>
 </div></section>
 <section class="band locs"><div class="wrap">
-<div class="finder" aria-label="Location search (off in preview)">
-<input type="text" placeholder="ZIP code (off in preview)" disabled aria-label="ZIP code">
+<div class="finder" aria-label="Location search">
+<input type="text" placeholder="ZIP code" disabled aria-label="ZIP code">
 <button class="btn btn-dark" type="button" disabled>Search</button>
 </div>
 <div class="loc-grid">{"".join(loc_rows)}</div>
@@ -1214,7 +1214,7 @@ def main() -> None:
         f'''<section class="phero"><div class="wrap">
 <div class="crumbs"><a href="../">Home</a> / Leave Us a Review</div>
 <h1>Leave us a <em>review</em></h1>
-<p class="lead">Reviews live on each office&rsquo;s Google Business Profile. Open your location preview to find the right listing.</p>
+<p class="lead">Reviews live on each office&rsquo;s Google Business Profile. Open your location page to find the right listing.</p>
 </div></section>
 <section class="band locs"><div class="wrap"><div class="loc-grid">{loc_cards()}</div></div></section>
 {cta_band("../")}''',
@@ -1228,7 +1228,7 @@ def main() -> None:
 <h1>Chiropractor in <em>Round Rock, TX</em></h1>
 <p class="lead">2201 Double Creek Dr, Suite 4001, Round Rock, TX 78664. Call (512) 995-7699.</p>
 <div class="ph-ctas">
-<a class="btn btn-primary" href="https://localember.github.io/amc-roundrock-design-preview/" rel="noopener" target="_blank">Open Round Rock preview</a>
+<a class="btn btn-primary" href="https://www.roundrock.anthonychiro.com/" rel="noopener" target="_blank">Visit Round Rock</a>
 <a class="btn btn-ghost" href="tel:5129957699">Call (512) 995-7699</a>
 </div>
 </div></section>
