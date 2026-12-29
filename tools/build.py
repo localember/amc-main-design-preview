@@ -1179,7 +1179,7 @@ def main() -> None:
     (ROOT / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
     (ROOT / "README.md").write_text(
-        """# AMC main site: Design preview, not live
+        """# AMC main site preview
 
 Ticket AMC-2026-11-26-main-site-build.
 Full anthonychiro.com brand-hub preview on the Copperas Cove / Alpine AMC chrome
@@ -1191,7 +1191,7 @@ sticky bottom CTA, Short Answer stock images on service and condition pages).
 - Service and condition pages use tools/bd-generator/catalog
 - Locations hub links the 11 finished location previews (rows 1160-1169 + Copperas Cove + Pflugerville)
 - Location subfolders already in this repo are left untouched
-- Review layer: assets/review-comments.js
+- Review layer removed before go-live
 - Not the live site. Not sent to the client.
 """,
         encoding="utf-8",
