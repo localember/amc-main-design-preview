@@ -453,13 +453,11 @@ footer .logo-w{width:240px;margin-bottom:18px}
 .scta .wrap{display:flex;justify-content:center;gap:14px}
 .scta .btn{padding:13px 26px}
 body.has-scta footer .wrap{padding-bottom:calc(30px + 80px + env(safe-area-inset-bottom,0px))}
-body.scta-on{--le-rv-lift:80px}
 @media (max-width:760px){
   .scta{padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
   .scta .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
   .scta .btn{min-height:52px;padding:8px 10px;font-size:15px;white-space:normal;text-align:center;line-height:1.2}
   body.has-scta footer .wrap{padding-bottom:calc(30px + 76px + env(safe-area-inset-bottom,0px))}
-  body.scta-on{--le-rv-lift:76px}
 }
 @media (prefers-reduced-motion:reduce){.scta,.scta.on{transform:none;transition:none}}
 
@@ -483,3 +481,4 @@ body.scta-on{--le-rv-lift:80px}
 .portal-form{max-width:760px;margin:22px auto 8px}
 .portal-form h2{margin:0 0 16px}
 .portal-form iframe{display:block;width:100%;border:0;background:#fff;border-radius:var(--r)}
+

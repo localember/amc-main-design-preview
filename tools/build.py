@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the AMC main-site design preview (GitHub Pages, noindex, forms off)."""
+"""Build the AMC main site preview (GitHub Pages, noindex, forms off)."""
 from __future__ import annotations
 
 import base64
@@ -231,8 +231,7 @@ def nav_html(prefix: str) -> str:
 
 
 def header(prefix: str) -> str:
-    return f'''<div class="preview" role="status">Design preview, not live &middot; Forms are off &middot; Not for public use</div>
-<div class="util"><div class="wrap">
+    return f'''<div class="util"><div class="wrap">
   <div><b>Free Insurance Verification</b> &middot; Se Habla Espa&ntilde;ol</div>
   <div class="u-right">12 locations across Central Texas &middot; <a href="tel:{HUB_PHONE}">{HUB_DISPLAY}</a></div>
 </div></div>
@@ -284,13 +283,13 @@ def footer(prefix: str) -> str:
       <a href="{prefix}good-faith-estimate/">Good Faith Estimate</a>
       <a href="{prefix}texas-consumer-notice/">Texas Consumer Notice</a>
       <a href="{prefix}new-staff-portal/">Staff Portal</a>
-      <small>&copy; 2026 Anthony Medical &amp; Chiropractic Center. Design preview by Local Ember, not live.</small>
+      <small>&copy; 2026 Anthony Medical &amp; Chiropractic Center.</small>
     </div>
   </div>
 </footer>
 <div class="scta" id="scta" role="region" aria-label="New patient specials and call"><div class="wrap"><a class="btn btn-primary" href="{prefix}special/">See New Patient Specials</a><a class="btn btn-ghost" href="tel:{HUB_PHONE}">Call {HUB_DISPLAY}</a></div></div>
 <script src="{prefix}assets/sticky-cta.js" defer></script>
-<script src="{prefix}assets/review-comments.js" defer></script>'''
+'''
 
 
 def page(slug: str, title: str, desc: str, main: str) -> str:
@@ -309,7 +308,7 @@ def page(slug: str, title: str, desc: str, main: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="googlebot" content="noindex,nofollow">
-<title>Design preview, not live | {e(title)}</title>
+<title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="icon" href="{prefix}assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -694,7 +693,7 @@ def formbox(fields: list[str], btn: str) -> str:
     return (
         f'<div class="formbox" aria-disabled="true">{"".join(bits)}'
         f'<button class="btn btn-primary" type="button" disabled>{e(btn)}</button>'
-        f'<p class="off">Forms are off in this design preview. Nothing is sent.</p></div>'
+        f'<p class="off">Forms are off. Nothing is sent.</p></div>'
     )
 
 
@@ -853,7 +852,7 @@ def home_main(imgs: dict, team: list[dict]) -> str:
     <div class="bhead">
       <div class="eyebrow e-green">Find your location</div>
       <h2>12 offices across <span class="accent">Central Texas</span></h2>
-      <p>Each card opens that location&rsquo;s finished design preview. NAP and phone come from those builds.</p>
+      <p>Each card opens that location&rsquo;s website. NAP and phone come from those builds.</p>
     </div>
     {loc_map_block()}
     <div class="loc-grid">{loc_cards()}</div>
@@ -972,7 +971,7 @@ def main() -> None:
         f'''<section class="phero"><div class="wrap">
 <div class="crumbs"><a href="../">Home</a> / Locations</div>
 <h1>12 offices across <em>Central Texas</em></h1>
-<p class="lead">Each location has its own phone, address, team and new-patient specials. These cards open the finished design preview for that office.</p>
+<p class="lead">Each location has its own phone, address, team and new-patient specials. These cards open the website for that office.</p>
 </div></section>
 <section class="band locs"><div class="wrap">
 <div class="finder" aria-label="Location search (off in preview)">
@@ -1115,7 +1114,7 @@ def main() -> None:
 <p class="lead">Share your plan and we will check your benefits before you come in, so you know what to expect.</p>
 </div></section>
 <section class="band"><div class="wrap page-grid"><article class="prose">
-<p>Se Habla Espa&ntilde;ol. Forms are off in this design preview.</p>
+<p>Se Habla Espa&ntilde;ol. Forms are off.</p>
 {formbox(["First name","Last name","Phone","Email","Insurance carrier","Member ID"], "Request verification")}
 </article>{aside("../")}</div></section>
 {cta_band("../")}''',

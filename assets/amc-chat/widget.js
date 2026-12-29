@@ -92,7 +92,7 @@
   };
 
   // 12 Texas locations. The first 11 use the exact names and addresses from the Quriobot flow, in the same order.
-  // Pflugerville (address verified on pflugerville.localember.com and the new-site design preview) is inserted alphabetically.
+  // Pflugerville (address verified on pflugerville.localember.com and the new AMC site) is inserted alphabetically.
   const LOCATIONS = [
     { slug: "copperas-cove", name: "Copperas Cove", street: "1856 Patriot Cir", cityLine: "Copperas Cove, TX 76522" },
     { slug: "georgetown", name: "Georgetown", street: "101 Cooperative Way #235", cityLine: "Georgetown, TX 78626" },
@@ -654,6 +654,9 @@
     }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       finish();
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "chat_lead_submit", { clinic_location: slug });
+      }
     }).catch(function (err) {
       console.error("[AMC chat widget] Submit failed:", err);
       btn.disabled = false;

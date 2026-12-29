@@ -1,5 +1,5 @@
 /* Anthony Medical & Chiropractic Center: native appointment-request chat widget
-   Brand matched to the new-site design preview https://localember.github.io/amc-main-design-preview/
+   Brand matched to the new AMC site https://localember.github.io/amc-main-design-preview/
    All selectors are prefixed .amcw- so the host site styles are not affected. */
 
 @font-face{font-family:"Manrope";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/manrope-400-500-600-700.woff2") format("woff2")}
@@ -236,3 +236,7 @@
   .amcw-root *,.amcw-root *::before,.amcw-root *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .amcw-typing i{transform:none!important}
 }
+
+/* LEO-92: keep the chat launcher and teaser above the sticky bottom CTA bar. */
+body.scta-on .amcw-root{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+@media (max-width:760px){body.scta-on .amcw-root{bottom:calc(90px + env(safe-area-inset-bottom,0px))}}

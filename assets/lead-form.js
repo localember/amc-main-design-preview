@@ -1,4 +1,4 @@
-/* Staged design-preview lead form. Posts only after a 2xx. No tracking. */
+/* Staged lead form. Posts to the clinic HighLevel webhook. Fires GA4 generate_lead only after a 2xx. */
 (function () {
   var HOOKS = {"Copperas Cove": "https://services.leadconnectorhq.com/hooks/RZotCXbZEKIVj4JcSzB9/webhook-trigger/tmTl4l0KkfLgGa5N9kYh", "Georgetown East": "https://services.leadconnectorhq.com/hooks/MUgNJXFDI37JQpZpTpdS/webhook-trigger/3fe664bd-843b-48a4-91f2-d1cb5272dfa3", "Hewitt": "https://services.leadconnectorhq.com/hooks/7PVuIOHahZDdAMyFxhwe/webhook-trigger/OvseggvRxdyP3JLsKWzF", "Jarrell": "https://services.leadconnectorhq.com/hooks/SHV4XTWnUnmduWh52G1R/webhook-trigger/Rn2rd6MThaPRqPNFqUp8", "Killeen": "https://services.leadconnectorhq.com/hooks/D3AT2bRo2MHoztDpBnij/webhook-trigger/fM2XRvGrlzyVYeBMcIjo", "North Waco": "https://services.leadconnectorhq.com/hooks/vU5cyrX4SORsZ2rmClvB/webhook-trigger/DMz56mbgO6pS3BnCaZDU", "Round Rock": "https://services.leadconnectorhq.com/hooks/ioWHY709CfQ6zCZOWgIf/webhook-trigger/d7e91bcc-1308-47a6-a214-994c13bd20e2", "Taylor": "https://services.leadconnectorhq.com/hooks/y9bZSuwhMoo1pGfewZ43/webhook-trigger/bKi25AYTENCi8ThgBwT3", "Temple": "https://services.leadconnectorhq.com/hooks/xK0nD7qjPFwlYLNPNYpS/webhook-trigger/Ck7FfuF2LFQEQ3gMZkn0", "Waco": "https://services.leadconnectorhq.com/hooks/3LcfZ77ab6tOLigOTzRt/webhook-trigger/riRjWgWKAKbkQ0RRBoFu", "West Georgetown": "https://services.leadconnectorhq.com/hooks/tpQkMet4Y9d2i5WnxmmP/webhook-trigger/0wZummUl9370zZVWX0hP"};
   var DEFAULT_OFFICE = "";
@@ -156,7 +156,7 @@
         fbclid: "",
         page_url: location.href,
         page: location.pathname,
-        form_name: btn ? (btn.textContent || "").replace(/\s+/g, " ").trim() : "Design preview",
+        form_name: btn ? (btn.textContent || "").replace(/\s+/g, " ").trim() : "Website form",
         dnd: false
       };
       if (String(payload.first_name).toUpperCase() === "TEST" && /do not contact/i.test(payload.last_name)) {
@@ -175,6 +175,12 @@
         clearTimeout(timer);
         if (!r.ok) throw new Error("bad");
         say("Sent. The office has this request.");
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", {
+            clinic_location: String(dest.office || "").toLowerCase().replace(/\s+/g, "-"),
+            form_name: payload.form_name
+          });
+        }
       }).catch(function () {
         clearTimeout(timer);
         if (btn) btn.disabled = false;
