@@ -227,6 +227,7 @@ def nav_html(prefix: str) -> str:
 </div></div></div>
 <a href="{prefix}referral/">Referral</a>
 <a href="{prefix}locations/">Locations</a>
+<a href="{prefix}blog/">Blog</a>
 </nav>'''
 
 
@@ -930,6 +931,93 @@ def kinesio_main() -> str:
 {cta_band(prefix)}'''
 
 
+SITE = "https://www.anthonychiro.com"
+SITEMAP_SKIP = {"thank-you-form", "new-provider-portal", "new-staff-portal"}
+
+BLOG_CARDS = [
+    ("chiropractic-necessary/", "var(--green)", "C", "Chiropractic Care", "Specific adjustments matched to what your spine needs, not a one-size-fits-all routine."),
+    ("https://www.anthonymassage.com/", "var(--orange)", "M", "Massage Therapy", "Therapeutic massage from licensed therapists, easing tight muscles so the work holds."),
+    ("acupuncture/", "var(--purple)", "A", "Acupuncture", "Thin-needle acupuncture alongside chiropractic care, for muscle tension and ongoing pain."),
+    ("sports-injury/", "var(--blue)", "R", "Sports Injury Rehab", "Guided exercise and movement coaching, paired with chiropractic care, so the change holds after you leave."),
+    ("decompression/", "var(--blue)", "D", "Spinal Decompression", "Gentle motorised traction for the low back, easing pressure on an irritated disc or nerve."),
+    ("weight-loss/", "var(--green)", "W", "Medical Weight Loss", "A coached program built on food, habits, and the metabolic picture behind them."),
+    ("pregnancy/", "var(--orange)", "P", "Prenatal &amp; Pediatric", "Low-force, comfortably positioned care through pregnancy, and gentle, specific care for kids, always at a child&rsquo;s pace."),
+    ("wellness-care/", "var(--purple)", "X", "Wellness Care", "Ongoing care so you keep moving well after the first episode settles."),
+]
+
+
+def blog_main() -> str:
+    cards = []
+    for href, color, ic, name, desc in BLOG_CARDS:
+        ext = href.startswith("http")
+        h = href if ext else "../" + href
+        attrs = ' rel="noopener" target="_blank"' if ext else ""
+        cards.append(
+            f'<a class="svc" href="{h}"{attrs}><div class="ic" style="background:{color}">{ic}</div>'
+            f'<h3>{name}</h3><p>{desc}</p><span class="more">Learn more</span></a>'
+        )
+    grid = "\n      ".join(cards)
+    return f"""<section class="phero"><div class="wrap">
+<div class="crumbs"><a href="../">Home</a> / Blog</div>
+<h1>The Anthony Medical &amp; Chiropractic Center <em>blog</em></h1>
+<p class="lead">Welcome to our blog. Our team of chiropractors, massage therapists, acupuncturists, nurse practitioners and PAs cares for families at 12 offices across Central Texas, and this is where we will share articles from our team.</p>
+<div class="ph-ctas"><a class="btn btn-primary" href="../special/">See New Patient Specials</a>
+<a class="btn btn-ghost" href="tel:{HUB_PHONE}">Call {HUB_DISPLAY}</a></div>
+</div></section>
+<section class="band"><div class="wrap page-grid"><article class="prose">
+<p class="lede">New articles are on the way. Until they are posted, here is where to learn more about the care we offer and find the office closest to you.</p>
+<ul>
+<li><a href="../#services">See all of our services</a></li>
+<li><a href="../locations/">Find one of our 12 locations</a></li>
+<li><a href="../us/">Meet our chiropractors</a></li>
+<li><a href="../free-insurance-verification/">Free insurance verification</a></li>
+</ul>
+</article>
+{aside("../")}</div></section>
+<section class="band services" id="services"><div class="wrap">
+    <div class="bhead">
+      <div class="eyebrow e-blue">Services we offer</div>
+      <h2>Medical and natural therapies, <span class="accent">working together</span></h2>
+      <p>A full spectrum of care under one roof, coordinated by one team. <a href="../#services">See all services</a>.</p>
+    </div>
+    <div class="svc-grid">
+      {grid}
+    </div>
+</div></section>
+""" + cta_band("../")
+
+
+def finish_site() -> None:
+    """Add the canonical, analytics.js and chat widget to every page, then write sitemap.xml."""
+    urls = []
+    for path in sorted(ROOT.rglob("index.html")):
+        rel = path.parent.relative_to(ROOT)
+        parts = rel.parts
+        if parts and parts[0] in LEAVE:
+            # Location subfolders are left untouched, but stay listed in the sitemap.
+            if parts[0] not in SITEMAP_SKIP:
+                urls.append(f"{SITE}/{'/'.join(parts)}/")
+            continue
+        slug = "" if not parts else "/".join(parts)
+        pre = "../" * len(parts)
+        t = path.read_text(encoding="utf-8")
+        canon = f'<link rel="canonical" href="{SITE}/{slug + "/" if slug else ""}">'
+        t = re.sub(r'[ \t]*<link rel="canonical"[^>]*>[ \t]*\n?', "", t)
+        t = t.replace("</title>", "</title>\n" + canon, 1)
+        if "assets/analytics.js" not in t:
+            t = t.replace("</head>", f'<script src="{pre}assets/analytics.js" defer></script>\n</head>', 1)
+        if "amc-chat/widget.js" not in t:
+            t = t.replace("</body>", f'<link rel="stylesheet" href="{pre}assets/amc-chat/widget.css"><script src="{pre}assets/amc-chat/widget.js" defer></script>\n</body>', 1)
+        path.write_text(t, encoding="utf-8")
+        if not (parts and parts[0] in SITEMAP_SKIP):
+            urls.append(f"{SITE}/{slug + '/' if slug else ''}")
+    body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in sorted(urls))
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n",
+        encoding="utf-8",
+    )
+
+
 def main() -> None:
     print("extract home images")
     imgs = extract_home_images()
@@ -1174,6 +1262,17 @@ def main() -> None:
     for slug, rel, crumb, label in CATALOG_PAGES:
         title, desc, main_html = catalog_main(slug, rel, crumb, label)
         write_page(slug, title or label, desc, main_html)
+
+    print("blog")
+    write_page(
+        "blog",
+        "Blog | Anthony Medical & Chiropractic Center",
+        "Articles from the team at Anthony Medical & Chiropractic Center, plus links to our services and 12 Central Texas locations.",
+        blog_main(),
+    )
+
+    print("canonicals, analytics, widget, sitemap")
+    finish_site()
 
     print("robots")
     (ROOT / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
