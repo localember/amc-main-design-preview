@@ -21,7 +21,7 @@
     });
     var popup = "<strong>" + p.name + "</strong><br>" + p.line1 + "<br>" + p.city +
       "<br><a href=\"tel:" + p.phone + "\">" + p.display + "</a>" +
-      "<br><a href=\"" + p.preview + "\" target=\"_blank\" rel=\"noopener\">Location preview</a>";
+      "<br><a href=\"" + p.preview + "\" target=\"_blank\" rel=\"noopener\">Visit location</a>";
     L.marker([p.lat, p.lng], { icon: icon, title: p.name, alt: p.name }).addTo(map).bindPopup(popup);
     bounds.push([p.lat, p.lng]);
   });

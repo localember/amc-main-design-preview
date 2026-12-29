@@ -18,6 +18,9 @@
     "your concern": "message",
     "which special?": "offer",
     "preferred location": "location",
+    "office": "location",
+    "supplies needed": "supplies",
+    "dates requested": "dates",
     "insurance carrier": "insurance",
     "member id": "member_id",
     "date of birth": "dob",
@@ -71,6 +74,7 @@
   }
 
   function ensureLocation(form) {
+    if (form.querySelector("select[data-office-select]")) return;
     if (DEFAULT_OFFICE) return;
     var names = Object.keys(HOOKS);
     var labels = form.querySelectorAll("label");
@@ -124,6 +128,8 @@
       function say(t) { if (note) note.textContent = t; }
       var data = readFields(form);
       splitName(data);
+      var officeSel = form.querySelector("select[data-office-select]");
+      if (officeSel && officeSel.value) data.location = officeSel.value;
       var hp = form.querySelector('input[name="website"]');
       var spam = (hp && hp.value) || (Date.now() - started < 3000);
       if (!(data.email || data.phone)) {
@@ -136,6 +142,8 @@
         return;
       }
       var msg = data.message || "";
+      if (data.dates) msg = (msg ? msg + "\n" : "") + "Dates: " + data.dates;
+      if (data.supplies) msg = (msg ? msg + "\n" : "") + "Supplies: " + data.supplies;
       if (spam) msg = ("POSSIBLE SPAM: " + msg).trim();
       var btn = form.querySelector("button");
       var payload = {
@@ -150,7 +158,8 @@
         message: msg,
         offer: data.offer || "",
         location: dest.office,
-        source: "design-preview",
+        office: dest.office,
+        source: ((form.querySelector('input[type="hidden"][name="source"]') || {}).value) || "anthonychiro.com",
         utm_source: "",
         gclid: "",
         fbclid: "",
@@ -223,12 +232,6 @@
   }
 
   onReady(function () {
-    var bars = document.querySelectorAll(".preview");
-    for (var i = 0; i < bars.length; i++) {
-      if (bars[i].textContent.indexOf("Forms are off") !== -1) {
-        bars[i].innerHTML = bars[i].innerHTML.replace("Forms are off", "Forms are on (staged)");
-      }
-    }
     var boxes = document.querySelectorAll(".formbox");
     for (var j = 0; j < boxes.length; j++) upgrade(boxes[j]);
   });

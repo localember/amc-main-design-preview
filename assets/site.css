@@ -1,3 +1,8 @@
+
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/manrope-400-500-600-700.woff2") format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:500 800;font-display:swap;src:url("fonts/plusjakartasans-500-600-700-800.woff2") format("woff2")}
+.prose a.btn-primary,.prose a.btn.btn-primary{color:var(--ink)}
+.legal-page h1{text-wrap:balance}
 :root{
   --green:#8bc541;--orange:#f79020;--purple:#77297d;--blue:#0c99c8;
   --ink:#221f20;--ink2:#2e2a2b;--slate:#5b5658;--frost:#f3f6f1;--snow:#fafaf8;--line:#e6e4e1;--white:#fff;

@@ -819,7 +819,7 @@
 
     let dismissed = false;
     try { dismissed = sessionStorage.getItem("amcw-teaser-dismissed") === "1"; } catch (e) {}
-    if (!dismissed) window.setTimeout(function () { if (!state.open) teaser.hidden = false; }, CONFIG.teaserDelayMs);
+    if (!dismissed) window.setTimeout(function () { if (!state.open && !(window.matchMedia && window.matchMedia("(max-width: 390px)").matches)) teaser.hidden = false; }, CONFIG.teaserDelayMs);
   }
 
   // Public API for testing or host-page buttons.
