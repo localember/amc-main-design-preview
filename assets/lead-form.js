@@ -176,11 +176,8 @@
   }
 
   function ensureConsent(form) {
-    var marketing = form.querySelector('input[type="checkbox"][name="sms_consent_marketing"]');
-    var promo = form.querySelector('input[type="checkbox"][name="sms_consent_promotional"]');
-    if (marketing && !promo) marketing.name = "sms_consent_promotional";
     var info = form.querySelector('input[type="checkbox"][name="sms_consent_informational"]');
-    promo = form.querySelector('input[type="checkbox"][name="sms_consent_promotional"]');
+    var promo = form.querySelector('input[type="checkbox"][name="sms_consent_promotional"]');
     var holder = form.querySelector(".consent-box");
     if (!info || !promo) {
       if (!holder) {

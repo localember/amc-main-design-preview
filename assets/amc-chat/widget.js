@@ -35,7 +35,7 @@
     typingMs: 450,            // short typing indicator before bot replies
     brandName: "Anthony Medical & Chiropractic Center",
     assistantName: "Natalie",
-    source: "website-chat-widget"
+    source: "anthonychiro.com"
   };
 
   /* ======================================================================
