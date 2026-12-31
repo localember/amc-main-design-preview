@@ -615,6 +615,7 @@
     if (!loc) loc = state.location;
     if (!loc || !loc.name) return "Anthony Medical & Chiropractic Center";
     if (loc.slug === "pflugerville") return "Anthony Medical & Chiropractic Center - Pflugerville (Waco Integrated Medical)";
+    if (loc.slug === "georgetown") return "Anthony Medical & Chiropractic Center - Georgetown";
     return "Anthony Medical & Chiropractic Center - " + loc.name;
   }
 

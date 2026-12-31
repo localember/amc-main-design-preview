@@ -129,7 +129,7 @@
     office = (office || "").replace(/\s+/g, " ").trim();
     if (!office) return "Anthony Medical & Chiropractic Center";
     if (office.toLowerCase() === "pflugerville") return "Anthony Medical & Chiropractic Center - Pflugerville (Waco Integrated Medical)";
-    if (office === "Georgetown East") office = "Georgetown";
+    if (office === "Georgetown East" || office === "Georgetown") return "Anthony Medical & Chiropractic Center - Georgetown";
     return "Anthony Medical & Chiropractic Center - " + office;
   }
 

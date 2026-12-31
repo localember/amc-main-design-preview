@@ -224,13 +224,9 @@
   <div class="bhead">
    <div class="eyebrow e-orange">Patient reviews</div>
    <h2>What patients <span class="accent">say</span></h2>
-   <p>Google reviews shown on our Round Rock office site, quoted word for word.</p>
+   <p>Google reviews from Anthony Medical &amp; Chiropractic Center patients.</p>
   </div>
-  <div class="rev-grid">
-   <figure class="rev"><div class="stars" aria-label="Google review">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Amazing care and great staff all around. I came in for 16 adjustments after my car accident and Dr Cook provided excellent care and service each time. The entire staff was extremely kind and friendly. Highly recommend.</blockquote><cite>Dylan r<small>Google review, Round Rock</small></cite></figure>
-   <figure class="rev"><div class="stars" aria-label="Google review">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Erica the supervisor is awesome . She is very helpful and patient in explaining all my options . Definitely recommend the clinic to anyone with pain</blockquote><cite>Laxmi p<small>Google review, Round Rock</small></cite></figure>
-   <figure class="rev"><div class="stars" aria-label="Google review">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>Very friendly staff! I came in with some low back pain that limited my flexibility and movement. Dr. Mike provided information on what was causing my issues and developed a treatment plan that included chiropractic adjustments and medical messages.</blockquote><cite>Kyle B<small>Google review, Round Rock</small></cite></figure>
-  </div>
+  <iframe class="lc_reviews_widget" title="Patient reviews" data-src="https://reputationhub.site/reputation/widgets/review_widget/xK0nD7qjPFwlYLNPNYpS?widgetId=68c2e39cd6b053532288d09d" frameborder="0" scrolling="no" style="min-width:100%;width:100%;"></iframe>
  </div>
 </section>
 
@@ -295,6 +291,7 @@
 <script src="assets/sticky-cta.js" defer></script>
 <script src="assets/vendor/leaflet/leaflet.js" defer></script>
 <script src="assets/loc-map.js" defer></script>
-<link rel="stylesheet" href="assets/amc-chat/widget.css"><script src="assets/amc-chat/widget.js?v=leo129c" defer></script>
+<link rel="stylesheet" href="assets/amc-chat/widget.css"><script src="assets/amc-chat/widget.js?v=leo129d" defer></script>
+<script>window.addEventListener("load",function(){function start(){if(document.hidden){document.addEventListener("visibilitychange",function onv(){if(document.hidden)return;document.removeEventListener("visibilitychange",onv);start();});return;}var frame=document.querySelector("iframe.lc_reviews_widget[data-src]");if(!frame)return;function reveal(){if(frame.getAttribute("src"))return;frame.setAttribute("src",frame.getAttribute("data-src"));if(!document.querySelector("script[data-amc-reviews]")){var s=document.createElement("script");s.src="https://reputationhub.site/reputation/assets/review-widget.js";s.defer=true;s.setAttribute("data-amc-reviews","1");document.body.appendChild(s);}}if(!("IntersectionObserver" in window)){reveal();return;}var io=new IntersectionObserver(function(entries){for(var i=0;i<entries.length;i++){if(entries[i].isIntersecting){reveal();io.disconnect();}}}, {rootMargin:"200px"});io.observe(frame);}if(window.requestIdleCallback)window.requestIdleCallback(start);else start();});</script>
 </body>
 </html>
