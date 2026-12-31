@@ -243,3 +243,10 @@ body.scta-on .amcw-root{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 @media (max-width:390px){
   .amcw-teaser{right:0;max-width:min(168px,46vw)}
 }
+
+/* LEO-129: optional SMS consent on the phone step. Matches the 13px chat type. */
+.amcw-consent{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.amcw-consent label{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.45;font-weight:500;color:var(--amcw-ink);text-align:left;cursor:pointer}
+.amcw-consent input{width:16px;height:16px;flex:0 0 auto;margin:2px 0 0;padding:0}
+.amcw-consent p{margin:0;font-size:13px;line-height:1.45;color:var(--amcw-slate)}
+.amcw-consent a{color:var(--amcw-blue)}

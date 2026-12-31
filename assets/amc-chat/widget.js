@@ -145,6 +145,8 @@
     timeOfDay: "",
     phone: "",
     email: "",
+    smsInformational: false,
+    smsPromotional: false,
     submitted: false,
     log: [],               // rendered transcript entries
     history: []            // snapshots for Back
@@ -178,7 +180,7 @@
     state.history.push(JSON.stringify({
       step: state.step, path: state.path, scheduleOffers: state.scheduleOffers, patientType: state.patientType, location: state.location,
       firstName: state.firstName, lastName: state.lastName, day: state.day, timeOfDay: state.timeOfDay,
-      phone: state.phone, email: state.email, submitted: state.submitted, log: state.log
+      phone: state.phone, email: state.email, smsInformational: state.smsInformational, smsPromotional: state.smsPromotional, submitted: state.submitted, log: state.log
     }));
     updateBack();
   }
@@ -281,9 +283,16 @@
     else if (step === "time") block = chipsBlock(COPY.times, "Preferred time of day", function (t) {
       state.timeOfDay = t; snapshot(); state.log.push(userEntry(t), botEntry([COPY.timeThanks]), botEntry([COPY.phoneIntro, COPY.phoneAsk])); state.step = "phone"; advance();
     });
-    else if (step === "phone") block = inputBlock({ id: "amcw-phone", label: "Phone number", type: "tel", inputmode: "tel", autocomplete: "tel", placeholder: COPY.phonePlaceholder, value: state.phone, validate: validatePhone }, function (v) {
-      state.phone = formatPhone(v); snapshot(); state.log.push(userEntry(state.phone), botEntry([COPY.emailAsk])); state.step = "email"; advance();
-    });
+    else if (step === "phone") {
+      block = inputBlock({ id: "amcw-phone", label: "Phone number", type: "tel", inputmode: "tel", autocomplete: "tel", placeholder: COPY.phonePlaceholder, value: state.phone, validate: validatePhone }, function (v) {
+        var infoBox = block.querySelector('input[name="sms_consent_informational"]');
+        var promoBox = block.querySelector('input[name="sms_consent_promotional"]');
+        state.smsInformational = !!(infoBox && infoBox.checked);
+        state.smsPromotional = !!(promoBox && promoBox.checked);
+        state.phone = formatPhone(v); snapshot(); state.log.push(userEntry(state.phone), botEntry([COPY.emailAsk])); state.step = "email"; advance();
+      });
+      block.appendChild(consentBlock());
+    }
     else if (step === "email") block = inputBlock({ id: "amcw-email", label: "Email address", type: "email", inputmode: "email", autocomplete: "email", placeholder: COPY.emailPlaceholder, value: state.email, validate: validateEmail }, function (v) {
       state.email = v; snapshot(); state.log.push(userEntry(v), botEntry(COPY.review)); state.step = "review"; advance();
     });
@@ -600,6 +609,52 @@
    * SUBMIT
    * ==================================================================== */
 
+  function consentDisplayName() {
+    var loc = null;
+    if (typeof siteClinic === "function") loc = siteClinic();
+    if (!loc) loc = state.location;
+    if (!loc || !loc.name) return "Anthony Medical & Chiropractic Center";
+    if (loc.slug === "pflugerville") return "Anthony Medical & Chiropractic Center - Pflugerville (Waco Integrated Medical)";
+    return "Anthony Medical & Chiropractic Center - " + loc.name;
+  }
+
+  function consentSentence(lead) {
+    const span = el("span");
+    span.appendChild(document.createTextNode(lead));
+    span.appendChild(el("span", "consent-who", { text: consentDisplayName() }));
+    span.appendChild(document.createTextNode(" at the mobile number provided. Message frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out. Consent is not a condition of care or purchase."));
+    return span;
+  }
+
+  function consentBlock() {
+    const wrap = el("div", "amcw-consent");
+    function box(name, lead, on) {
+      const lab = el("label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.name = name;
+      input.value = "Yes";
+      input.checked = !!on;
+      input.addEventListener("change", function () {
+        if (name === "sms_consent_informational") state.smsInformational = input.checked;
+        else state.smsPromotional = input.checked;
+      });
+      lab.appendChild(input);
+      lab.appendChild(consentSentence(lead));
+      return lab;
+    }
+    wrap.appendChild(box("sms_consent_informational", "By checking this box, I agree to receive informational and customer-care text messages (appointment reminders, office updates, and inquiry responses) from ", state.smsInformational));
+    wrap.appendChild(box("sms_consent_promotional", "By checking this box, I agree to receive promotional and marketing text messages (special offers and wellness promotions) from ", state.smsPromotional));
+    const p = el("p");
+    p.appendChild(document.createTextNode("View our "));
+    p.appendChild(el("a", "", { href: "/privacy-policy/", text: "Privacy Policy" }));
+    p.appendChild(document.createTextNode(" and "));
+    p.appendChild(el("a", "", { href: "/terms-service/", text: "SMS Terms & Conditions" }));
+    p.appendChild(document.createTextNode("."));
+    wrap.appendChild(p);
+    return wrap;
+  }
+
   function buildPayload() {
     const l = state.location || {};
     return {
@@ -621,7 +676,9 @@
       email: state.email,
       page_url: window.location.href,
       timestamp: new Date().toISOString(),
-      source: CONFIG.source
+      source: CONFIG.source,
+      sms_consent_informational: state.smsInformational ? "Yes" : "No",
+      sms_consent_promotional: state.smsPromotional ? "Yes" : "No"
     };
   }
 
@@ -682,6 +739,7 @@
     state.history = [];
     state.path = null; state.scheduleOffers = null; state.patientType = ""; state.location = null;
     state.firstName = ""; state.lastName = ""; state.day = ""; state.timeOfDay = ""; state.phone = ""; state.email = "";
+    state.smsInformational = false; state.smsPromotional = false;
     state.submitted = false;
     state.log = [botEntry(COPY.greeting)];
     state.step = "greeting";
