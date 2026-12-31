@@ -257,6 +257,8 @@ RewriteRule ^sciatica\-the\-cause\-and\-the\-options/?$ https://www.anthonychiro
 RewriteRule ^pregnancy\-and\-chiropractic\-care/?$ https://www.anthonychiro.com/pregnancy/ [R=301,L,NE]
 RewriteRule ^chiropractic\-wellness\-care/?$ https://www.anthonychiro.com/wellness-care/ [R=301,L,NE]
 RewriteRule ^pflugerville/?$ https://www.pflugerville.anthonychiro.com/ [R=301,L,NE]
+RewriteRule ^privacy\.html$ https://www.anthonychiro.com/privacy-policy/ [R=301,L,NE]
+RewriteRule ^terms\.html$ https://www.anthonychiro.com/terms-service/ [R=301,L,NE]
 
 # --- Exact query-string redirects (24) ---
 RewriteCond %{QUERY_STRING} (^|&)p=15591(&|$)
